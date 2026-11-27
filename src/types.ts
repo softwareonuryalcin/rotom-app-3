@@ -1,5 +1,7 @@
 export type Priority = 'high' | 'medium' | 'low'
 
+export type TransportMode = 'train' | 'bus' | 'walk' | 'bike'
+
 export interface Place {
   id: string
   name: string
@@ -7,6 +9,7 @@ export interface Place {
   lat: number
   lng: number
   priority: Priority
+  city?: string
 }
 
 /** A single scheduled visit of a place on a given day. */
@@ -20,11 +23,13 @@ export interface Trip {
   endDate: string | null
   /** Map of day key (YYYY-MM-DD) to the ordered list of planned visits. */
   days: Record<string, PlannedVisit[]>
+  transport: TransportMode[]
 }
 
 export interface AppState {
   places: Place[]
   trip: Trip
+  selectedCity: string
 }
 
 export const PRIORITY_META: Record<
@@ -34,21 +39,29 @@ export const PRIORITY_META: Record<
   high: {
     label: 'Yüksek',
     order: 0,
-    badge: 'bg-red-100 text-red-700 dark:bg-red-500/20 dark:text-red-300',
-    dot: '#ef4444',
+    badge: 'bg-slate-100 text-slate-700 ring-1 ring-inset ring-slate-200',
+    dot: '#b91c1c',
   },
   medium: {
     label: 'Orta',
     order: 1,
-    badge:
-      'bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300',
-    dot: '#f59e0b',
+    badge: 'bg-slate-100 text-slate-700 ring-1 ring-inset ring-slate-200',
+    dot: '#b45309',
   },
   low: {
     label: 'Düşük',
     order: 2,
-    badge:
-      'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300',
-    dot: '#10b981',
+    badge: 'bg-slate-100 text-slate-700 ring-1 ring-inset ring-slate-200',
+    dot: '#15803d',
   },
+}
+
+export const TRANSPORT_META: Record<
+  TransportMode,
+  { label: string; icon: string }
+> = {
+  train: { label: 'Tren', icon: '🚆' },
+  bus: { label: 'Taşıt', icon: '🚌' },
+  walk: { label: 'Yaya', icon: '🚶' },
+  bike: { label: 'Bisiklet yolu', icon: '🚴' },
 }

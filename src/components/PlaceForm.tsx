@@ -71,15 +71,14 @@ export default function PlaceForm({ draft, onDraftChange, onAdd }: PlaceFormProp
     onDraftChange(null)
   }
 
-  const inputClass =
-    'w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500'
+  const inputClass = 'field'
+  const labelClass =
+    'mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500'
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-3">
+    <form onSubmit={handleSubmit} className="space-y-3.5">
       <div>
-        <label className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
-          Gezi yeri adı
-        </label>
+        <label className={labelClass}>Gezi yeri adı</label>
         <input
           className={inputClass}
           value={name}
@@ -89,9 +88,7 @@ export default function PlaceForm({ draft, onDraftChange, onAdd }: PlaceFormProp
       </div>
 
       <div>
-        <label className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
-          Açıklama
-        </label>
+        <label className={labelClass}>Açıklama</label>
         <textarea
           className={inputClass}
           rows={2}
@@ -103,9 +100,7 @@ export default function PlaceForm({ draft, onDraftChange, onAdd }: PlaceFormProp
 
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <label className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
-            Enlem (lat)
-          </label>
+          <label className={labelClass}>Enlem (lat)</label>
           <input
             className={inputClass}
             value={lat}
@@ -119,9 +114,7 @@ export default function PlaceForm({ draft, onDraftChange, onAdd }: PlaceFormProp
           />
         </div>
         <div>
-          <label className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
-            Boylam (lng)
-          </label>
+          <label className={labelClass}>Boylam (lng)</label>
           <input
             className={inputClass}
             value={lng}
@@ -137,36 +130,46 @@ export default function PlaceForm({ draft, onDraftChange, onAdd }: PlaceFormProp
       </div>
 
       <div>
-        <label className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
-          Öncelik
-        </label>
+        <label className={labelClass}>Öncelik</label>
         <div className="flex gap-2">
-          {priorities.map((p) => (
-            <button
-              key={p}
-              type="button"
-              onClick={() => setPriority(p)}
-              className={`flex-1 rounded-lg border px-3 py-2 text-sm font-medium transition ${
-                priority === p
-                  ? 'border-blue-500 bg-blue-50 text-blue-700 dark:bg-blue-500/20 dark:text-blue-200'
-                  : 'border-slate-300 text-slate-600 dark:border-slate-600 dark:text-slate-300'
-              }`}
-            >
-              {PRIORITY_META[p].label}
-            </button>
-          ))}
+          {priorities.map((p) => {
+            const meta = PRIORITY_META[p]
+            const active = priority === p
+            return (
+              <button
+                key={p}
+                type="button"
+                onClick={() => setPriority(p)}
+                className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-medium transition active:scale-95 ${
+                  active
+                    ? 'border-slate-900 bg-white text-slate-900 shadow-sm ring-1 ring-slate-900'
+                    : 'border-slate-200 bg-white text-slate-500 hover:bg-slate-50'
+                }`}
+              >
+                <span
+                  className="inline-block h-2 w-2 rounded-full"
+                  style={{ backgroundColor: meta.dot }}
+                />
+                {meta.label}
+              </button>
+            )
+          })}
         </div>
       </div>
 
-      {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
+      {error && (
+        <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">
+          {error}
+        </p>
+      )}
 
-      <p className="text-xs text-slate-500 dark:text-slate-400">
-        İpucu: Konumu belirlemek için haritaya tıklayabilirsiniz.
+      <p className="flex items-center gap-1.5 text-xs text-slate-400">
+        💡 Konumu belirlemek için haritaya tıklayabilirsiniz.
       </p>
 
       <button
         type="submit"
-        className="w-full rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-700"
+        className="w-full rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800 active:scale-[0.98]"
       >
         Gezi yeri ekle
       </button>

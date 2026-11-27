@@ -6,11 +6,13 @@ const emptyTrip: Trip = {
   startDate: null,
   endDate: null,
   days: {},
+  transport: [],
 }
 
 export const defaultState: AppState = {
   places: [],
   trip: emptyTrip,
+  selectedCity: 'İstanbul',
 }
 
 export function loadState(): AppState {
@@ -25,7 +27,11 @@ export function loadState(): AppState {
         startDate: parsed.trip?.startDate ?? null,
         endDate: parsed.trip?.endDate ?? null,
         days: parsed.trip?.days ?? {},
+        transport: Array.isArray(parsed.trip?.transport)
+          ? parsed.trip.transport
+          : [],
       },
+      selectedCity: parsed.selectedCity ?? 'İstanbul',
     }
   } catch {
     return defaultState

@@ -5,6 +5,8 @@ harita için Leaflet + OpenStreetMap (ücretsiz, API anahtarı gerektirmez) kull
 
 ## Özellikler
 
+- **Hazır tarihi yerler:** İstanbul, Ankara, İzmir ve Balıkesir için 5'er demo
+  tarihi/gezilecek yer listeden tek tıkla plana eklenir.
 - **Gezi yerleri ekleme:** Ad, açıklama, konum ve öncelik ile yeni yerler eklenir.
 - **Harita üzerinde pinleme:** Haritaya tıklayarak konum (enlem/boylam) seçilir;
   her yer önceliğine göre renkli bir işaretçiyle gösterilir.
@@ -12,6 +14,12 @@ harita için Leaflet + OpenStreetMap (ücretsiz, API anahtarı gerektirmez) kull
 - **Tatil planı:** Başlangıç ve bitiş tarihleri seçilir, gün sayısı otomatik hesaplanır.
 - **Gün içinde birden fazla yer:** Her güne birden çok gezi yeri eklenebilir;
   gün içinde sıralama manuel (yukarı/aşağı) veya "önceliğe göre sırala" ile düzenlenir.
+- **Gün gün hava durumu:** Planlanan her gün için [Open-Meteo](https://open-meteo.com)
+  (ücretsiz, anahtarsız) üzerinden sıcaklık ve hava durumu gösterilir.
+- **Toplu taşıma türleri:** Tren, taşıt, yaya ve bisiklet yolu seçilebilir.
+- **Otel önerileri:** Seçili şehir için temel demo otel önerileri listelenir.
+- **Coğrafi işaretler:** Örnek 3 tescilli coğrafi işaret ürünü gösterilir.
+- **PDF çıktısı:** Tatil planı yazdırma/PDF olarak dışa aktarılır.
 - **Kalıcılık:** Tüm plan tarayıcıda `localStorage` ile saklanır.
 
 ## Çalıştırma

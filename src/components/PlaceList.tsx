@@ -14,9 +14,13 @@ export default function PlaceList({
 }: PlaceListProps) {
   if (places.length === 0) {
     return (
-      <p className="text-sm text-slate-500 dark:text-slate-400">
-        Henüz gezi yeri eklenmedi. Haritaya tıklayıp soldaki formu doldurun.
-      </p>
+      <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50/60 p-8 text-center">
+        <div className="text-3xl">🧭</div>
+        <p className="mt-2 text-sm text-slate-500">
+          Henüz gezi yeri eklenmedi. Yukarıdaki hazır listeden ekleyin ya da
+          haritaya tıklayın.
+        </p>
+      </div>
     )
   }
 
@@ -25,45 +29,61 @@ export default function PlaceList({
   )
 
   return (
-    <ul className="space-y-2">
-      {sorted.map((place) => (
-        <li
-          key={place.id}
-          className="rounded-lg border border-slate-200 dark:border-slate-700 p-3"
-        >
-          <div className="flex items-start justify-between gap-2">
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-medium text-slate-900 dark:text-slate-100">
-                  {place.name}
-                </span>
-                <span
-                  className={`rounded-full px-2 py-0.5 text-xs font-medium ${PRIORITY_META[place.priority].badge}`}
-                >
-                  {PRIORITY_META[place.priority].label}
-                </span>
-              </div>
-              {place.description && (
-                <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-400">
-                  {place.description}
+    <ul className="grid gap-3 sm:grid-cols-2">
+      {sorted.map((place) => {
+        const meta = PRIORITY_META[place.priority]
+        return (
+          <li
+            key={place.id}
+            className="rounded-xl border border-slate-200 bg-white p-3.5 shadow-sm transition hover:shadow-md"
+            style={{ borderLeft: `4px solid ${meta.dot}` }}
+          >
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-semibold text-slate-900">
+                    {place.name}
+                  </span>
+                  <span
+                    className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-medium ${meta.badge}`}
+                  >
+                    <span
+                      className="h-1.5 w-1.5 rounded-full"
+                      style={{ backgroundColor: meta.dot }}
+                    />
+                    {meta.label}
+                  </span>
+                  {place.city && (
+                    <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs text-slate-500">
+                      {place.city}
+                    </span>
+                  )}
+                </div>
+                {place.description && (
+                  <p className="mt-0.5 text-sm text-slate-500">
+                    {place.description}
+                  </p>
+                )}
+                <p className="mt-1 flex items-center gap-1 text-xs text-slate-400">
+                  📌 {place.lat.toFixed(4)}, {place.lng.toFixed(4)}
+                  {scheduledCount[place.id] > 0 && (
+                    <span className="ml-1 rounded-full bg-slate-100 px-2 py-0.5 font-medium text-slate-600">
+                      Planda {scheduledCount[place.id]} kez
+                    </span>
+                  )}
                 </p>
-              )}
-              <p className="mt-0.5 text-xs text-slate-400">
-                {place.lat.toFixed(4)}, {place.lng.toFixed(4)}
-                {scheduledCount[place.id] > 0 &&
-                  ` · Planda ${scheduledCount[place.id]} kez`}
-              </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => onRemove(place.id)}
+                className="shrink-0 rounded-lg px-2.5 py-1.5 text-xs font-medium text-red-600 transition hover:bg-red-50"
+              >
+                Sil
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={() => onRemove(place.id)}
-              className="shrink-0 rounded-md px-2 py-1 text-xs font-medium text-red-600 transition hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-500/10"
-            >
-              Sil
-            </button>
-          </div>
-        </li>
-      ))}
+          </li>
+        )
+      })}
     </ul>
   )
 }

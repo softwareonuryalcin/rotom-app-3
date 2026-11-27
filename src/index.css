@@ -1,1 +1,42 @@
 @import "tailwindcss";
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-800 antialiased;
+  }
+}
+
+@layer components {
+  /* Glass-style surface used for every section card. */
+  .surface {
+    @apply rounded-2xl border border-slate-200 bg-white shadow-sm shadow-slate-200/50;
+  }
+
+  .field {
+    @apply w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900
+      shadow-sm transition placeholder:text-slate-400
+      focus:border-slate-400 focus:outline-none focus:ring-4 focus:ring-slate-100;
+  }
+}
+
+/* Soft entrance animation for content sections. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: rise 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Rounded corners + subtle frame for the Leaflet map. */
+.leaflet-container {
+  border-radius: 1rem;
+  font-family: inherit;
+}
